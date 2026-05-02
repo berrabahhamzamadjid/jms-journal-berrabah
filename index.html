@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journal of Materials and Structures (JMS)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e6f7e6 0%, #fff5e6 100%);
+            color: #1a3a2a;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(26,58,42,0.1);
+            padding: 1rem 2rem;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo h1 {
+            font-size: 1.2rem;
+            color: #2d6a4f;
+        }
+
+        .logo p {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #1a3a2a;
+        }
+
+        .nav {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav button {
+            background: none;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #1a3a2a;
+        }
+
+        .nav button.active {
+            background: #f97316;
+            color: white;
+        }
+
+        .nav button:hover:not(.active) {
+            background: rgba(255,255,255,0.7);
+            color: #f97316;
+        }
+
+        /* Main content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Hero section */
+        .hero {
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            color: #1a3a2a;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #4a6a5a;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            text-decoration: none;
+            margin: 0.5rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: #f97316;
+            color: white;
+            box-shadow: 0 5px 15px rgba(249,115,22,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background: #ea580c;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #1a3a2a;
+            border: 2px solid #1a3a2a;
+        }
+
+        .btn-secondary:hover {
+            background: #1a3a2a;
+            color: #f97316;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .stat-card .number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #f97316;
+        }
+
+        /* Cards */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.7);
+            padding: 1.5rem;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .card h3 {
+            color: #1a3a2a;
+            margin-bottom: 1rem;
+        }
+
+        .scopes {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .scope-item {
+            background: #fff0e6;
+            padding: 0.5rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #1a3a2a;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            font-family: inherit;
+        }
+
+        .file-zone {
+            border: 2px dashed #f97316;
+            background: #fff5e6;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 20px;
+            cursor: pointer;
+            margin: 1rem 0;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a3a2a;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Page section */
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Issues */
+        .issue {
+            background: rgba(255,255,255,0.7);
+            padding: 1.5rem;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+        }
+
+        .issue h4 {
+            color: #f97316;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-content">
+        <div class="logo">
+            <p>Pr. BERRABAH HAMZA MADJID</p>
+            <h1>Journal of Materials and Structures</h1>
+        </div>
+        <div class="nav">
+            <button class="nav-btn active" data-page="home">Home</button>
+            <button class="nav-btn" data-page="submit">Submit Article</button>
+            <button class="nav-btn" data-page="authors">Guide for Authors</button>
+            <button class="nav-btn" data-page="committee">Editorial Committee</button>
+            <button class="nav-btn" data-page="issues">All Issues</button>
+            <button class="nav-btn" data-page="contact">Contact</button>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- PAGE HOME -->
+    <div id="home" class="page-section active">
+        <div class="hero">
+            <h1>Journal of Materials and Structures (JMS)</h1>
+            <p>A national, peer-reviewed, open-access journal dedicated to materials science and structural engineering.</p>
+            <button class="btn btn-primary" onclick="navigateTo('submit')">Submit your article</button>
+            <button class="btn btn-secondary" onclick="navigateTo('authors')">Author guidelines</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card"><div class="number">2020</div><div>First edition</div></div>
+            <div class="stat-card"><div class="number">Quarterly</div><div>Frequency</div></div>
+            <div class="stat-card"><div class="number">2716-8077</div><div>ISSN</div></div>
+            <div class="stat-card"><div class="number">Double-blind</div><div>Peer review</div></div>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3>📖 About the Journal</h3>
+                <p><strong>The Journal of Materials and Structures (JMS)</strong> is a national, peer-reviewed, open-access journal dedicated to advancing knowledge in materials science and structural engineering.</p>
+                <p style="margin-top: 1rem;">Published since <strong>2020</strong>, JMS offers a platform for researchers, engineers, and scientists to share original research, review articles, and technical notes.</p>
+                <p style="margin-top: 1rem;">All submissions undergo a rigorous <strong>double-blind peer review</strong> process to ensure the highest scientific quality and integrity.</p>
+            </div>
+            <div class="card">
+                <h3>📢 Call for Papers</h3>
+                <p>The journal welcomes contributions in: advanced materials, composite materials, nanomaterials, structural analysis, finite element modeling, construction materials, smart materials, and sustainable engineering solutions.</p>
+                <button class="btn btn-primary" style="margin-top: 1rem;" onclick="navigateTo('submit')">Submit now →</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>🔬 Scientific Scope</h3>
+            <div class="scopes">
+                <div class="scope-item">Advanced building materials</div>
+                <div class="scope-item">Structural analysis & design</div>
+                <div class="scope-item">Concrete technology & durability</div>
+                <div class="scope-item">Seismic engineering</div>
+                <div class="scope-item">Sustainable construction</div>
+                <div class="scope-item">Numerical modelling</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE SUBMIT -->
+    <div id="submit" class="page-section">
+        <h2 style="color:#f97316; margin-bottom:0.5rem;">✏️ Submit your manuscript</h2>
+        <p style="margin-bottom: 2rem;">Fill out the form below. A Gmail window will open with your information pre-filled — simply attach your file and send.</p>
+
+        <div class="grid-2">
+            <div class="card">
+                <form id="submissionForm">
+                    <div class="form-group">
+                        <label>First name *</label>
+                        <input type="text" id="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Last name *</label>
+                        <input type="text" id="lastName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Article title *</label>
+                        <input type="text" id="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Abstract *</label>
+                        <textarea id="abstract" rows="5" required></textarea>
+                    </div>
+                    <div class="file-zone" onclick="document.getElementById('fileInput').click()">
+                        📎 Click to select your article file (Word or PDF)
+                        <input type="file" id="fileInput" accept=".doc,.docx,.pdf" style="display:none">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%">📧 Submit manuscript</button>
+                </form>
+                <div id="formMessage" style="margin-top: 1rem; display:none;"></div>
+            </div>
+            <div class="card">
+                <h3>📧 How it works</h3>
+                <p>After clicking <strong>Submit manuscript</strong>, a Gmail window will open with all your information pre-filled.</p>
+                <p style="margin-top: 1rem;">Simply <strong>attach your article file</strong> (Word or PDF) and send it to:</p>
+                <p style="background:#1a3a2a; color:#f97316; padding:0.75rem; border-radius:15px; text-align:center; margin-top:1rem;">hamzamadjid.berrabah@univ-relizane.dz</p>
+                <p style="margin-top: 1rem; font-size:0.9rem;">The Editor-in-Chief will receive your submission directly.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE AUTHORS -->
+    <div id="authors" class="page-section">
+        <h2 style="color:#f97316; margin-bottom:0.5rem;">📚 Guide for Authors</h2>
+        <p style="margin-bottom: 2rem;">Clear rules for preparing, formatting and submitting a scientific manuscript.</p>
+        <div class="grid-2">
+            <div class="card">
+                <h3>📥 Download author files</h3>
+                <button class="btn btn-primary" style="width:100%; margin-bottom:1rem;" onclick="downloadTemplate()">Download template (Word)</button>
+                <button class="btn btn-secondary" style="width:100%;" onclick="downloadCoverLetter()">Download cover letter (Word)</button>
+            </div>
+            <div class="card">
+                <h3>📝 Manuscript preparation</h3>
+                <ul style="margin-left: 1.5rem;">
+                    <li>The manuscript must be original and unpublished</li>
+                    <li>The abstract should clearly state objectives, methods, results and conclusions</li>
+                    <li>Figures and tables must be numbered and cited in the text</li>
+                    <li>References must be complete and consistent</li>
+                    <li>Ethics, plagiarism and authorship responsibility are required</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE COMMITTEE -->
+    <div id="committee" class="page-section">
+        <h2 style="color:#f97316; margin-bottom:0.5rem;">👥 Publication Director and Editorial Committee</h2>
+        <p style="margin-bottom: 2rem;">A professional editorial structure dedicated to scientific quality and transparent peer review.</p>
+        <div class="card">
+            <p>The Publication Director and Editorial Committee ensure academic integrity, double-blind peer review, ethical publishing practices and international visibility for all accepted papers.</p>
+            <div style="margin-top: 2rem;">
+                <div style="background:#1a3a2a; color:white; padding:1rem; border-radius:15px; margin-bottom:0.5rem;">Pr. BERRABAH HAMZA MADJID — Editor-in-Chief</div>
+                <div style="background:#1a3a2a; color:white; padding:1rem; border-radius:15px; margin-bottom:0.5rem;">Publication Director — Journal of Materials and Structures</div>
+                <div style="background:#1a3a2a; color:white; padding:1rem; border-radius:15px; margin-bottom:0.5rem;">Associate Editors — Materials Science, Civil Engineering, Structural Mechanics</div>
+                <div style="background:#1a3a2a; color:white; padding:1rem; border-radius:15px; margin-bottom:0.5rem;">International Editorial Board — University researchers and peer reviewers</div>
+                <div style="background:#1a3a2a; color:white; padding:1rem; border-radius:15px;">Technical Secretariat — Manuscript screening, layout and archive management</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE ISSUES -->
+    <div id="issues" class="page-section">
+        <h2 style="color:#f97316; margin-bottom:0.5rem;">📑 All Issues</h2>
+        <p style="margin-bottom: 2rem;">Browse the public archive of quarterly issues and published scientific articles.</p>
+        
+        <div class="issue"><h4>December 2024 — Volume 5, Issue 4</h4><ul><li>Advanced cementitious composites for resilient structures</li><li>Numerical assessment of bridge deck fatigue</li><li>Thermal behavior of sustainable masonry units</li></ul></div>
+        <div class="issue"><h4>September 2024 — Volume 5, Issue 3</h4><ul><li>Durability of reinforced concrete in aggressive environments</li><li>Microstructure and mechanical response of geopolymer binders</li><li>Seismic strengthening techniques for existing buildings</li></ul></div>
+        <div class="issue"><h4>June 2024 — Volume 5, Issue 2</h4><ul><li>Recycled aggregates in structural concrete</li><li>Experimental study of steel beam-column joints</li><li>Optimization methods in structural health monitoring</li></ul></div>
+        <div class="issue"><h4>March 2024 — Volume 5, Issue 1</h4><ul><li>Eco-efficient materials for civil engineering</li><li>Finite element modelling of composite slabs</li><li>Performance-based design for earthquake engineering</li></ul></div>
+    </div>
+
+    <!-- PAGE CONTACT -->
+    <div id="contact" class="page-section">
+        <h2 style="color:#f97316; margin-bottom:0.5rem;">📧 Contact the Editor-in-Chief</h2>
+        <p style="margin-bottom: 2rem;">Researchers and authors can contact the journal directly by e-mail.</p>
+        <div class="card" style="text-align:center;">
+            <div style="font-size:4rem;">👨‍🏫</div>
+            <h3>Pr. BERRABAH HAMZA MADJID</h3>
+            <p>Editor-in-Chief, Journal of Materials and Structures</p>
+            <a href="mailto:hamzamadjid.berrabah@univ-relizane.dz" class="btn btn-primary" style="display:inline-block; margin-top:1rem;">✉️ hamzamadjid.berrabah@univ-relizane.dz</a>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <p>© 2024 Journal of Materials and Structures — ISSN: 2716-8077</p>
+    <p style="margin-top:0.5rem; font-size:0.9rem;">Edited by Pr. BERRABAH HAMZA MADJID • LMIER – Laboratoire des Matériaux Innovants</p>
+</div>
+
+<script>
+    const editorEmail = 'hamzamadjid.berrabah@univ-relizane.dz';
+
+    // Navigation
+    function navigateTo(page) {
+        document.querySelectorAll('.page-section').forEach(section => {
+            section.classList.remove('active');
+        });
+        document.getElementById(page).classList.add('active');
+        
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.classList.remove('active');
+            if(btn.getAttribute('data-page') === page) {
+                btn.classList.add('active');
+            }
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            navigateTo(btn.getAttribute('data-page'));
+        });
+    });
+
+    // Formulaire d'envoi
+    const form = document.getElementById('submissionForm');
+    const messageDiv = document.getElementById('formMessage');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const firstName = document.getElementById('firstName').value;
+        const lastName = document.getElementById('lastName').value;
+        const email = document.getElementById('email').value;
+        const title = document.getElementById('title').value;
+        const abstract = document.getElementById('abstract').value;
+        const fileInput = document.getElementById('fileInput');
+        const fileName = fileInput.files[0] ? fileInput.files[0].name : 'No file selected';
+
+        const subject = `[JMS] New manuscript submission: ${title}`;
+        const body = `-----------------------------------------------------------
+JOURNAL OF MATERIALS AND STRUCTURES (JMS)
+New manuscript submission
+-----------------------------------------------------------
+
+AUTHOR INFORMATION:
+- First name: ${firstName}
+- Last name: ${lastName}
+- Email: ${email}
+
+MANUSCRIPT INFORMATION:
+- Title: ${title}
+- Abstract: ${abstract}
+
+ATTACHMENT:
+- File name: ${fileName}
+- Please find the article file attached to this email.
+
+-----------------------------------------------------------
+This submission was sent via the JMS online submission system.
+-----------------------------------------------------------`;
+
+        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(editorEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        
+        window.open(gmailUrl, '_blank');
+        
+        messageDiv.style.display = 'block';
+        messageDiv.style.background = '#d4edda';
+        messageDiv.style.color = '#155724';
+        messageDiv.style.padding = '1rem';
+        messageDiv.style.borderRadius = '15px';
+        messageDiv.innerHTML = '✅ Gmail s\'ouvre. Veuillez joindre votre fichier article (Word ou PDF) à cet e-mail, puis cliquez sur "Envoyer".';
+        
+        form.reset();
+        
+        setTimeout(() => {
+            messageDiv.style.display = 'none';
+        }, 5000);
+    });
+
+    // Téléchargement des templates
+    function downloadTemplate() {
+        const content = "Journal of Materials and Structures (JMS)\nManuscript Template\n\nTitle:\n\nAuthors:\n\nAffiliations:\n\nAbstract:\n\nKeywords:\n\n1. Introduction\n2. Materials and Methods\n3. Results and Discussion\n4. Conclusion\n\nReferences\n\nAcknowledgements";
+        const blob = new Blob([content], {type: 'application/msword'});
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'JMS_Template.docx';
+        link.click();
+        URL.revokeObjectURL(link.href);
+    }
+
+    function downloadCoverLetter() {
+        const content = "Journal of Materials and Structures (JMS)\nCover Letter\n\nDate:\n\nTo the Editor-in-Chief,\n\nSubject: Submission of manuscript entitled \"[TITLE]\"\n\nDear Editor,\n\nPlease find attached our manuscript entitled \"[TITLE]\" which we submit for consideration in the Journal of Materials and Structures.\n\nWe confirm that:\n- This work is original and has not been published elsewhere\n- All authors have approved the manuscript\n- There is no conflict of interest\n\nCorresponding author:\nName:\nEmail:\n\nSincerely,\n[Signature]";
+        const blob = new Blob([content], {type: 'application/msword'});
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'JMS_Cover_Letter.docx';
+        link.click();
+        URL.revokeObjectURL(link.href);
+    }
+</script>
+
+</body>
+</html>
